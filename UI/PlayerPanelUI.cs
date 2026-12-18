@@ -22,8 +22,8 @@ namespace MyMusicPlayer.UI
 
         public UIProgressBar ProgressBar { get; private set; }
 
-        // Папка по умолчанию (можно оставить или убрать)
-        private const string DefaultAudioFolderPath = @"D:\games\mus\wav";
+        // Папка по умолчанию
+        private const string DefaultAudioFolderPath = @"C:\music";
 
         public override void OnInitialize()
         {
@@ -35,14 +35,14 @@ namespace MyMusicPlayer.UI
             _trackLabel.Top.Set(8f, 0f);
             panel.Append(_trackLabel);
 
-            // Прогресс-бар уменьшен, чтобы справа поместилась кнопка папки
+            // Прогресс-бар
             ProgressBar = new UIProgressBar(210f, 20f);
             ProgressBar.Left.Set(40f, 0f);
             ProgressBar.Top.Set(40f, 0f);
             ProgressBar.OnSeek += progress => _audioPlayer.Seek(progress);
             panel.Append(ProgressBar);
 
-            // Кнопка выбора папки (справа от прогресс-бара)
+            // Кнопка выбора папки
             Asset<Texture2D> folderTexture = ModContent.Request<Texture2D>("MyMusicPlayer/Assets/UI/folder", AssetRequestMode.ImmediateLoad);
             var folderButton = createIconButton(260f, 35f, folderTexture, 30f);
             folderButton.OnLeftClick += (evt, element) => OpenFolderDialog();
@@ -89,6 +89,8 @@ namespace MyMusicPlayer.UI
 
             closeButton.OnLeftClick += (evt, el) => Collapse();
             panel.Append(closeButton);
+
+
             float buttonSize = 40f;
             float containerSize = buttonSize + 8f; // 48f
             float gap = 10f;
